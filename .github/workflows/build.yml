@@ -179,7 +179,7 @@ jobs:
           file="rclone-$version-windows-amd64.zip"
           curl -fsSLO "https://downloads.rclone.org/$version/$file"
           curl -fsSL "https://downloads.rclone.org/$version/SHA256SUMS" | grep " $file$" | sha256sum -c -
-          unzip -j "$file" '*/rclone.exe' -d src-tauri/binaries
+          7z e "$file" -osrc-tauri/binaries rclone.exe -r
           mv src-tauri/binaries/rclone.exe src-tauri/binaries/rclone-x86_64-pc-windows-msvc.exe
       - name: Download the current WinFsp
         run: gh release download --repo winfsp/winfsp --pattern 'winfsp-*.msi' --output src-tauri/binaries/winfsp.msi
