@@ -4,10 +4,11 @@ project(drivebridge-overlay CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_AUTOMOC ON)
 
+set(QT_MAJOR_VERSION 6)
 find_package(ECM REQUIRED NO_MODULE)
 set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
-include(KDEInstallDirs)
 find_package(Qt6 REQUIRED COMPONENTS Core)
+include(KDEInstallDirs)
 find_package(KF6KIO REQUIRED)
 
 add_library(drivebridgeoverlay MODULE overlay.cpp)

@@ -75,12 +75,12 @@ If the status file format changes, update `badges.rs` and all three plugins.
 - `src-tauri/tauri.conf.json`: deb, rpm, AppImage, nsis. The deb and rpm include the Nautilus, Nemo and Dolphin plugins. Build the Dolphin one first with `npm run dolphin`.
 - `src-tauri/tauri.windows.conf.json`, `src-tauri/windows/hooks.nsh`: Explorer plugin registration and WinFsp install.
 - `src-tauri/capabilities/default.json`: window permissions.
-- `packaging/arch/PKGBUILD`: builds from the release tag, usable for the AUR.
+- `packaging/arch/PKGBUILD`: Arch package, built from the release tag.
 - `packaging/drivebridge.desktop`: Linux menu entry.
 - `packaging/linux/`: deb and rpm install scripts that add or remove the DriveBridge repository.
-- `packaging/repository/key.asc`: public key of the APT and RPM repositories, shipped in the deb and rpm.
+- `packaging/repository/key.asc`: public key of the APT, RPM and pacman repositories, shipped in the deb and rpm.
 - `.github/workflows/build.yml`: runs on every push. One job per system: Debian 13 (deb), Fedora (rpm), Arch (pkg), Ubuntu 22.04 (AppImage), Windows (installer). The AppImage and the Windows installer get the latest rclone at build time. The installer also gets the latest WinFsp. The Debian job runs the checks and makes sure all versions match.
-- `.github/workflows/release.yml`: on a `v*` tag, runs the build, publishes the files and `latest.json` (for the updater) as a GitHub release, and rebuilds the APT and RPM repositories on GitHub Pages.
+- `.github/workflows/release.yml`: on a `v*` tag, runs the build, publishes the files and `latest.json` (for the updater) as a GitHub release, and rebuilds the APT, RPM and pacman repositories on GitHub Pages.
 
 ## Where to change things
 

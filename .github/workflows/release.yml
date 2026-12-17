@@ -98,7 +98,23 @@ jobs:
           cp files/*.rpm site/rpm/
           createrepo_c site/rpm
           gpg --batch --yes --armor --detach-sign site/rpm/repodata/repomd.xml
-          cp packaging/repository/key.asc site/key.asc
+      - name: Build the pacman repository
+        run: |
+          mkdir -p site/arch
+          cp files/*.pkg.tar.zst site/arch/
+          for package in site/arch/*.pkg.tar.zst; do
+            gpg --batch --yes --detach-sign "$package"
+          done
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/site/arch:/repo" -w /repo archlinux:latest \
+            sh -c 'repo-add drivebridge.db.tar.gz *.pkg.tar.zst'
+          cd site/arch
+          rm drivebridge.db drivebridge.files
+          cp drivebridge.db.tar.gz drivebridge.db
+          cp drivebridge.files.tar.gz drivebridge.files
+          for database in drivebridge.db drivebridge.db.tar.gz drivebridge.files drivebridge.files.tar.gz; do
+            gpg --batch --yes --detach-sign "$database"
+          done
+      - run: cp packaging/repository/key.asc site/key.asc
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

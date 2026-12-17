@@ -21,11 +21,19 @@ Download the file for your system from [Releases](https://github.com/nomodev-xd/
 | --- | --- | --- |
 | Debian 13 or newer, Ubuntu 25.04 or newer | `.deb` | `sudo apt install ./drivebridge_*.deb` |
 | Fedora | `.rpm` | `sudo dnf install ./drivebridge-*.rpm` |
-| Arch Linux | `.pkg.tar.zst` | `sudo pacman -U drivebridge-*.pkg.tar.zst` |
 | Any other Linux | `.AppImage` | `chmod +x DriveBridge_*.AppImage`, then run it |
 | Windows | `-setup.exe` | Run it |
 
 Everything DriveBridge needs is installed with it.
+
+On Arch Linux, add the DriveBridge repository and install from it:
+
+```sh
+curl -fsSL https://nomodev-xd.github.io/DriveBridge/key.asc | sudo pacman-key --add -
+sudo pacman-key --lsign-key DC09A046615C04CED4F2C3F7AD0597B23A783FE8
+printf '\n[drivebridge]\nServer = https://nomodev-xd.github.io/DriveBridge/arch\n' | sudo tee -a /etc/pacman.conf
+sudo pacman -Syu drivebridge
+```
 
 File status icons need your file manager's plugin support:
 
@@ -45,7 +53,7 @@ The AppImage does not show file status icons.
 | `.deb` | Installing it adds the DriveBridge repository, so updates come with `sudo apt upgrade` |
 | `.rpm` | Installing it adds the DriveBridge repository, so updates come with `sudo dnf upgrade` |
 | `.AppImage`, Windows | DriveBridge checks once a day and shows **Update and restart** on the Home tab |
-| `.pkg.tar.zst` | Download and install the new version yourself |
+| Arch Linux repository | Updates come with `sudo pacman -Syu` |
 
 ## First start
 
@@ -117,12 +125,12 @@ npm run tauri build -- --bundles deb
 
 GitHub Actions builds all packages on every push. To publish a release, set the same version in `package.json`, `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json` and `packaging/arch/PKGBUILD`, then push a tag with that version, for example `v0.1.0`.
 
-A release also updates the APT and RPM repositories on GitHub Pages. It needs these repository secrets:
+A release also updates the APT, RPM and pacman repositories on GitHub Pages. It needs these repository secrets:
 
 | Secret | What it is |
 | --- | --- |
 | `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Signs Windows and AppImage updates. The public key is `plugins.updater.pubkey` in `src-tauri/tauri.conf.json` |
-| `REPO_SIGNING_KEY` | Private GPG key that signs the APT and RPM repositories. The public key is `packaging/repository/key.asc` |
+| `REPO_SIGNING_KEY` | Private GPG key that signs the APT, RPM and pacman repositories. The public key is `packaging/repository/key.asc` |
 
 GitHub Pages must be set to deploy from GitHub Actions.
 
