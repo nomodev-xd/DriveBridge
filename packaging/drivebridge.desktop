@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DriveBridge
+Comment=Google Drive backup and mounting
+Exec=drivebridge
+Icon=drivebridge
+Terminal=false
+Categories=Network;FileTransfer;Utility;

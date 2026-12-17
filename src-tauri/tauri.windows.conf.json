@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "build": {
+    "beforeDevCommand": "npm run overlay && npm run dev",
+    "beforeBuildCommand": "npm run overlay && npm run build"
+  },
+  "bundle": {
+    "resources": {
+      "../integrations/windows/target/release/drivebridge_overlay.dll": "drivebridge_overlay.dll",
+      "../assets/overlay/synced.ico": "synced.ico",
+      "../assets/overlay/syncing.ico": "syncing.ico",
+      "../assets/overlay/error.ico": "error.ico"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "perMachine",
+        "installerHooks": "windows/hooks.nsh"
+      }
+    }
+  }
+}

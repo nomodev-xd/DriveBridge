@@ -1,0 +1,29 @@
+{
+  "name": "drivebridge",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "tauri": "tauri",
+    "overlay": "cargo build --release --manifest-path integrations/windows/Cargo.toml",
+    "dolphin": "cmake -S integrations/dolphin -B integrations/dolphin/build -DCMAKE_BUILD_TYPE=Release && cmake --build integrations/dolphin/build"
+  },
+  "dependencies": {
+    "@fontsource-variable/google-sans-flex": "^5.3.5",
+    "@material/material-color-utilities": "^0.4.0",
+    "@tauri-apps/api": "^2.13.0",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@material-symbols/svg-400": "^0.51.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tauri-apps/cli": "^2.13.1",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4"
+  },
+  "description": "Google Drive backup and mounting for Linux and Windows"
+}

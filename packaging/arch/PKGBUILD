@@ -1,0 +1,35 @@
+pkgname=drivebridge
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Google Drive backup and mounting'
+arch=('x86_64')
+url='https://github.com/nomodev-xd/DriveBridge'
+license=('MIT')
+depends=('webkit2gtk-4.1' 'gtk3' 'openssl' 'rclone' 'fuse3' 'libayatana-appindicator')
+makedepends=('cargo' 'npm' 'cmake' 'extra-cmake-modules' 'kio')
+optdepends=('kio: status icons in Dolphin'
+            'nautilus-python: status icons in Files'
+            'nemo-python: status icons in Nemo')
+options=('!lto' '!debug')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "DriveBridge-$pkgver"
+  npm ci
+  npm run tauri build -- --no-bundle
+  cmake -S integrations/dolphin -B dolphin -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build dolphin
+}
+
+package() {
+  cd "DriveBridge-$pkgver"
+  DESTDIR="$pkgdir" cmake --install dolphin
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/drivebridge/LICENSE"
+  install -Dm755 src-tauri/target/release/drivebridge "$pkgdir/usr/bin/drivebridge"
+  install -Dm644 packaging/drivebridge.desktop "$pkgdir/usr/share/applications/drivebridge.desktop"
+  install -Dm644 assets/drivebridge.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/drivebridge.png"
+  install -Dm644 integrations/linux/drivebridge.py "$pkgdir/usr/share/nautilus-python/extensions/drivebridge.py"
+  install -Dm644 integrations/linux/drivebridge.py "$pkgdir/usr/share/nemo-python/extensions/drivebridge.py"
+  install -Dm644 -t "$pkgdir/usr/share/icons/hicolor/scalable/emblems" assets/emblem-drivebridge-*.svg
+}

@@ -1,0 +1,106 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    secrets: inherit
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - name: Write latest.json for the updater
+        run: |
+          exe=$(find files -name '*-setup.exe')
+          image=$(find files -name '*.AppImage')
+          if [ ! -f "$exe.sig" ] || [ ! -f "$image.sig" ]; then
+            echo "No updater signatures, skipping latest.json"
+            exit 0
+          fi
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME"
+          jq -n \
+            --arg version "${GITHUB_REF_NAME#v}" \
+            --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg windows_url "$base/$(basename "$exe")" \
+            --arg windows_signature "$(cat "$exe.sig")" \
+            --arg linux_url "$base/$(basename "$image")" \
+            --arg linux_signature "$(cat "$image.sig")" \
+            '{
+              version: $version,
+              pub_date: $date,
+              platforms: {
+                "windows-x86_64": {url: $windows_url, signature: $windows_signature},
+                "linux-x86_64": {url: $linux_url, signature: $linux_signature}
+              }
+            }' > files/latest.json
+      - run: gh release create "$GITHUB_REF_NAME" $(find files -type f ! -name '*.sig') --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+
+  repository:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - name: Install the repository tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apt-utils createrepo-c
+      - name: Import the signing key
+        env:
+          REPO_SIGNING_KEY: ${{ secrets.REPO_SIGNING_KEY }}
+        run: |
+          if [ -z "$REPO_SIGNING_KEY" ]; then
+            echo "The REPO_SIGNING_KEY secret is not set"
+            exit 1
+          fi
+          echo "$REPO_SIGNING_KEY" | gpg --batch --import
+      - name: Build the APT repository
+        run: |
+          mkdir -p site/apt/pool site/apt/dists/stable/main/binary-amd64
+          cp files/*.deb site/apt/pool/
+          cd site/apt
+          apt-ftparchive packages pool > dists/stable/main/binary-amd64/Packages
+          gzip -k dists/stable/main/binary-amd64/Packages
+          apt-ftparchive \
+            -o APT::FTPArchive::Release::Origin=DriveBridge \
+            -o APT::FTPArchive::Release::Suite=stable \
+            -o APT::FTPArchive::Release::Codename=stable \
+            -o APT::FTPArchive::Release::Components=main \
+            -o APT::FTPArchive::Release::Architectures=amd64 \
+            release dists/stable > dists/stable/Release
+          gpg --batch --yes --clearsign -o dists/stable/InRelease dists/stable/Release
+          gpg --batch --yes --armor --detach-sign -o dists/stable/Release.gpg dists/stable/Release
+      - name: Build the RPM repository
+        run: |
+          mkdir -p site/rpm
+          cp files/*.rpm site/rpm/
+          createrepo_c site/rpm
+          gpg --batch --yes --armor --detach-sign site/rpm/repodata/repomd.xml
+          cp packaging/repository/key.asc site/key.asc
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

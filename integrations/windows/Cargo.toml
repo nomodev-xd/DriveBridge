@@ -1,0 +1,25 @@
+[package]
+name = "drivebridge-overlay"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Shell",
+] }
+windows-core = "0.61"
+winreg = "0.55"
+
+[profile.release]
+lto = true
+opt-level = "s"
+strip = true
+
+[workspace]

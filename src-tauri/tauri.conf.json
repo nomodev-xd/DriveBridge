@@ -1,0 +1,85 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "DriveBridge",
+  "version": "0.1.0",
+  "identifier": "app.drivebridge.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb",
+      "rpm",
+      "appimage",
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "linux": {
+      "deb": {
+        "depends": [
+          "rclone",
+          "fuse3",
+          "libayatana-appindicator3-1",
+          "libssl3t64"
+        ],
+        "files": {
+          "/usr/share/nautilus-python/extensions/drivebridge.py": "../integrations/linux/drivebridge.py",
+          "/usr/share/nemo-python/extensions/drivebridge.py": "../integrations/linux/drivebridge.py",
+          "/usr/share/icons/hicolor/scalable/emblems/emblem-drivebridge-synced.svg": "../assets/emblem-drivebridge-synced.svg",
+          "/usr/share/icons/hicolor/scalable/emblems/emblem-drivebridge-syncing.svg": "../assets/emblem-drivebridge-syncing.svg",
+          "/usr/share/icons/hicolor/scalable/emblems/emblem-drivebridge-error.svg": "../assets/emblem-drivebridge-error.svg",
+          "/usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/overlayicon/drivebridgeoverlay.so": "../integrations/dolphin/build/drivebridgeoverlay.so",
+          "/usr/share/drivebridge/key.asc": "../packaging/repository/key.asc"
+        },
+        "postInstallScript": "../packaging/linux/deb-postinst.sh",
+        "postRemoveScript": "../packaging/linux/deb-postrm.sh"
+      },
+      "rpm": {
+        "depends": [
+          "rclone",
+          "fuse3",
+          "libayatana-appindicator-gtk3",
+          "openssl-libs"
+        ],
+        "files": {
+          "/usr/share/nautilus-python/extensions/drivebridge.py": "../integrations/linux/drivebridge.py",
+          "/usr/share/nemo-python/extensions/drivebridge.py": "../integrations/linux/drivebridge.py",
+          "/usr/share/icons/hicolor/scalable/emblems/emblem-drivebridge-synced.svg": "../assets/emblem-drivebridge-synced.svg",
+          "/usr/share/icons/hicolor/scalable/emblems/emblem-drivebridge-syncing.svg": "../assets/emblem-drivebridge-syncing.svg",
+          "/usr/share/icons/hicolor/scalable/emblems/emblem-drivebridge-error.svg": "../assets/emblem-drivebridge-error.svg",
+          "/usr/lib64/qt6/plugins/kf6/overlayicon/drivebridgeoverlay.so": "../integrations/dolphin/build/drivebridgeoverlay.so",
+          "/usr/share/drivebridge/key.asc": "../packaging/repository/key.asc"
+        },
+        "postInstallScript": "../packaging/linux/rpm-post.sh",
+        "postRemoveScript": "../packaging/linux/rpm-postun.sh"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDA0MDU3MTkyM0E1NEQ1Q0MKUldUTTFWUTZrbkVGQkVLcElGSjAydWRGeGxmWlFZbjNHMTlwUHl4VCtPSE9NbGhQODBKT05pTVAK",
+      "endpoints": [
+        "https://github.com/nomodev-xd/DriveBridge/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

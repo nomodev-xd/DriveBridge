@@ -1,0 +1,336 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Google Sans Flex';
+  font-weight: 1 1000;
+  src: url('@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2190-21FF;
+}
+
+@font-face {
+  font-family: 'Google Sans Flex';
+  font-weight: 1 1000;
+  src: url('@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+
+@theme inline {
+  --color-primary: var(--md-primary);
+  --color-on-primary: var(--md-on-primary);
+  --color-primary-container: var(--md-primary-container);
+  --color-on-primary-container: var(--md-on-primary-container);
+  --color-secondary-container: var(--md-secondary-container);
+  --color-on-secondary-container: var(--md-on-secondary-container);
+  --color-tertiary: var(--md-tertiary);
+  --color-surface: var(--md-surface);
+  --color-surface-container: var(--md-surface-container);
+  --color-surface-high: var(--md-surface-high);
+  --color-surface-highest: var(--md-surface-highest);
+  --color-on-surface: var(--md-on-surface);
+  --color-on-surface-variant: var(--md-on-surface-variant);
+  --color-outline: var(--md-outline);
+  --color-outline-variant: var(--md-outline-variant);
+  --color-error: var(--md-error);
+  --color-error-container: var(--md-error-container);
+  --color-on-error-container: var(--md-on-error-container);
+  --color-inverse-surface: var(--md-inverse-surface);
+  --color-inverse-on-surface: var(--md-inverse-on-surface);
+}
+
+@theme static {
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-surface text-on-surface cursor-default text-sm select-none;
+    font-family: 'Google Sans Flex', Roboto, system-ui, sans-serif;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  button:not([role='switch']),
+  summary {
+    position: relative;
+    overflow: hidden;
+  }
+
+  button:not([role='switch'], [data-plain])::after,
+  summary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+
+  button:not(:disabled, [role='switch'], [data-plain]):hover::after,
+  summary:hover::after {
+    opacity: 0.08;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--md-outline-variant);
+    border-radius: 9999px;
+  }
+
+  input[type='number'] {
+    appearance: textfield;
+  }
+
+  input::-webkit-inner-spin-button {
+    appearance: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--md-primary);
+    outline-offset: 2px;
+  }
+
+  [data-plain]:focus-visible,
+  summary:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+@layer components {
+  html.rounded-window body {
+    background: transparent;
+  }
+
+  html.rounded-window #app {
+    @apply bg-surface border-outline-variant overflow-hidden rounded-xl border;
+  }
+
+  html.rounded-window dialog::backdrop {
+    @apply rounded-xl;
+  }
+
+  .ripple {
+    position: absolute;
+    border-radius: 9999px;
+    background: currentColor;
+    pointer-events: none;
+    animation: ripple 0.55s var(--ease-emphasized) forwards;
+  }
+
+  .grow-up {
+    transform-origin: bottom;
+    animation: grow-up 0.5s var(--ease-emphasized) backwards;
+  }
+
+  .grow-right {
+    transform-origin: left;
+    animation: grow-right 0.6s var(--ease-emphasized) backwards;
+  }
+
+  .indeterminate {
+    animation: indeterminate 1.4s ease-in-out infinite;
+  }
+
+  dialog[open] {
+    animation: dialog-in 0.3s var(--ease-emphasized);
+  }
+
+  dialog[open]::backdrop {
+    animation: fade-in 0.2s;
+  }
+
+  .tab-forward {
+    transition:
+      left 0.4s var(--ease-emphasized),
+      right 0.25s var(--ease-emphasized);
+  }
+
+  .tab-back {
+    transition:
+      left 0.25s var(--ease-emphasized),
+      right 0.4s var(--ease-emphasized);
+  }
+
+  .forward {
+    animation: page-forward 0.25s var(--ease-emphasized);
+  }
+
+  .back {
+    animation: page-back 0.25s var(--ease-emphasized);
+  }
+
+  html.visited .grow-up,
+  html.visited .grow-right {
+    animation: none;
+  }
+
+  .rise-enter-active,
+  .rise-leave-active,
+  .fade-enter-active,
+  .fade-leave-active {
+    transition:
+      opacity 0.2s,
+      transform 0.3s var(--ease-emphasized);
+  }
+
+  .rise-enter-from,
+  .rise-leave-to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .fade-enter-from,
+  .fade-leave-to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  .list-move,
+  .list-enter-active,
+  .list-leave-active {
+    transition:
+      opacity 0.2s,
+      transform 0.3s var(--ease-emphasized);
+  }
+
+  .list-enter-from,
+  .list-leave-to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  .list-leave-active {
+    position: absolute;
+    width: 100%;
+  }
+
+  .card {
+    @apply bg-surface-container rounded-2xl p-4;
+  }
+
+  .field {
+    @apply border-outline focus:border-primary w-full rounded-lg border bg-transparent px-3 py-2 outline-none select-text;
+  }
+
+  .section {
+    @apply text-primary -mb-2 px-4 pt-1 text-xs font-medium;
+  }
+
+  .group {
+    @apply bg-surface-container divide-outline-variant divide-y rounded-2xl;
+  }
+
+  .title {
+    @apply mb-3 text-sm font-medium;
+  }
+
+  .hint {
+    @apply text-on-surface-variant text-xs;
+  }
+}
+
+@utility button {
+  @apply inline-flex h-9 items-center justify-center gap-2 rounded-full px-4 font-medium whitespace-nowrap transition-colors disabled:opacity-40;
+}
+
+@utility button-filled {
+  @apply button bg-primary text-on-primary;
+}
+
+@utility button-tonal {
+  @apply button bg-secondary-container text-on-secondary-container;
+}
+
+@utility button-text {
+  @apply button text-primary px-3;
+}
+
+@keyframes page-forward {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@keyframes page-back {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.16;
+  }
+  60% {
+    opacity: 0.16;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes grow-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes grow-right {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.94);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+html.theming *,
+html.theming *::before,
+html.theming *::after {
+  transition: none !important;
+}
+
+html.still *,
+html.still *::before,
+html.still *::after,
+html.still ::backdrop {
+  animation: none !important;
+  transition: none !important;
+}
