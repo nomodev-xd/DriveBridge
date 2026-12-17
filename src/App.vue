@@ -21,9 +21,13 @@ const tabs = [
 ]
 
 const controls = [
-  { label: 'Minimize', icon: 'remove', action: () => getCurrentWindow().minimize() },
-  { label: 'Maximize', icon: 'crop_square', action: () => getCurrentWindow().toggleMaximize() },
-  { label: 'Close', icon: 'close', action: () => getCurrentWindow().close() }
+  { label: 'Minimize', glyph: () => 'M0 5.5h10', action: () => getCurrentWindow().minimize() },
+  {
+    label: 'Maximize',
+    glyph: () => (maximized.value ? 'M0.5 2.5h7v7h-7z M2.5 2.5v-2h7v7h-2' : 'M0.5 0.5h9v9h-9z'),
+    action: () => getCurrentWindow().toggleMaximize()
+  },
+  { label: 'Close', glyph: () => 'M0 0l10 10M10 0l-10 10', action: () => getCurrentWindow().close() }
 ]
 
 const darkMode = window.matchMedia('(prefers-color-scheme: dark)')
@@ -206,18 +210,21 @@ onUnmounted(() => {
         </button>
       </nav>
       <div data-tauri-drag-region class="flex-1 self-stretch" />
-      <div v-if="status.custom_titlebar" class="flex gap-1">
+      <div v-if="status.custom_titlebar" class="-my-2 -mr-2 flex">
         <button
           v-for="control in controls"
           :key="control.label"
           type="button"
+          data-plain
           :aria-label="control.label"
           :title="control.label"
-          class="text-on-surface-variant flex size-9 items-center justify-center rounded-full transition-colors"
-          :class="control.icon === 'close' ? 'hover:bg-error-container hover:text-on-error-container' : ''"
+          class="text-on-surface flex h-[52px] w-[46px] items-center justify-center transition-colors"
+          :class="control.label === 'Close' ? 'hover:bg-error hover:text-on-error' : 'hover:bg-on-surface/10'"
           @click="control.action"
         >
-          <Icon :name="control.icon" class="size-[18px]" />
+          <svg viewBox="0 0 10 10" class="size-2.5 overflow-visible" fill="none" stroke="currentColor" aria-hidden="true">
+            <path :d="control.glyph()" vector-effect="non-scaling-stroke" />
+          </svg>
         </button>
       </div>
     </header>

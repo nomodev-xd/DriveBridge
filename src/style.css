@@ -31,6 +31,7 @@
   --color-outline: var(--md-outline);
   --color-outline-variant: var(--md-outline-variant);
   --color-error: var(--md-error);
+  --color-on-error: var(--md-on-error);
   --color-error-container: var(--md-error-container);
   --color-on-error-container: var(--md-on-error-container);
   --color-inverse-surface: var(--md-inverse-surface);

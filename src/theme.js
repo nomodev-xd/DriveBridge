@@ -17,6 +17,7 @@ const roles = {
   outline: 'outline',
   'outline-variant': 'outlineVariant',
   error: 'error',
+  'on-error': 'onError',
   'error-container': 'errorContainer',
   'on-error-container': 'onErrorContainer',
   'inverse-surface': 'inverseSurface',
