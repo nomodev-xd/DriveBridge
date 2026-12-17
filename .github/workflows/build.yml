@@ -56,7 +56,7 @@ jobs:
     steps:
       - name: Install build tools
         run: |
-          dnf install -y gcc gcc-c++ make curl git file \
+          dnf install -y gcc gcc-c++ make curl git file zstd \
             cmake extra-cmake-modules qt6-qtbase-devel kf6-kio-devel \
             webkit2gtk4.1-devel libappindicator-gtk3-devel librsvg2-devel openssl-devel
       - uses: actions/checkout@v7
