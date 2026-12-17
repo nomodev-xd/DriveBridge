@@ -6,6 +6,10 @@
 
 <p align="center">Backs up your folders to Google Drive. For Linux and Windows.</p>
 
+<p align="center">
+  <img src="assets/screenshot.png" width="760" alt="DriveBridge home screen">
+</p>
+
 ## What it does
 
 - Uploads the folders you choose to `My Drive/DriveBridge/<computer name>/`.

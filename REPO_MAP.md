@@ -71,7 +71,7 @@ If the status file format changes, update `badges.rs` and all three plugins.
 
 ## Packaging
 
-- `assets/`, `src-tauri/icons/`: icons and emblems.
+- `assets/`, `src-tauri/icons/`: icons, emblems and the README screenshot.
 - `src-tauri/tauri.conf.json`: deb, rpm, AppImage, nsis. The deb and rpm include the Nautilus, Nemo and Dolphin plugins. Build the Dolphin one first with `npm run dolphin`.
 - `src-tauri/tauri.windows.conf.json`, `src-tauri/windows/hooks.nsh`: Explorer plugin registration and WinFsp install.
 - `src-tauri/capabilities/default.json`: window permissions.
