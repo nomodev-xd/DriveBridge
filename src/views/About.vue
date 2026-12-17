@@ -5,7 +5,6 @@ let cached = null
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { invoke } from '@tauri-apps/api/core'
-import logo from '../../assets/drivebridge.png'
 import Icon from '../components/Icon.vue'
 
 const props = defineProps({ status: Object })
@@ -54,7 +53,9 @@ onMounted(() => cached || load())
     </div>
 
     <section class="card flex items-center gap-4">
-      <span class="bg-primary size-16 shrink-0" :style="{ mask: `url(${logo}) center / contain no-repeat` }" aria-hidden="true" />
+      <span class="bg-primary-container text-on-primary-container flex size-16 shrink-0 items-center justify-center rounded-2xl">
+        <Icon name="cloud_sync" class="size-10" />
+      </span>
       <div class="min-w-0">
         <h1 class="text-xl">DriveBridge</h1>
         <p class="hint">Version {{ status.version }}. Backs up your folders to Google Drive.</p>
