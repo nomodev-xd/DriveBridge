@@ -1,5 +1,5 @@
 pkgname=drive-bridge
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='Google Drive backup and mounting'
 arch=('x86_64')
