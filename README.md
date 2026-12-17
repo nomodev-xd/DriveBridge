@@ -19,8 +19,8 @@ Download the file for your system from [Releases](https://github.com/nomodev-xd/
 
 | System | File | How to install |
 | --- | --- | --- |
-| Debian 13 or newer, Ubuntu 25.04 or newer | `.deb` | `sudo apt install ./drivebridge_*.deb` |
-| Fedora | `.rpm` | `sudo dnf install ./drivebridge-*.rpm` |
+| Debian 13 or newer, Ubuntu 25.04 or newer | `.deb` | `sudo apt install ./DriveBridge_*.deb` |
+| Fedora | `.rpm` | `sudo dnf install ./DriveBridge-*.rpm` |
 | Any other Linux | `.AppImage` | `chmod +x DriveBridge_*.AppImage`, then run it |
 | Windows | `-setup.exe` | Run it |
 
@@ -32,7 +32,7 @@ On Arch Linux, add the DriveBridge repository and install from it:
 curl -fsSL https://nomodev-xd.github.io/DriveBridge/key.asc | sudo pacman-key --add -
 sudo pacman-key --lsign-key DC09A046615C04CED4F2C3F7AD0597B23A783FE8
 printf '\n[drivebridge]\nServer = https://nomodev-xd.github.io/DriveBridge/arch\n' | sudo tee -a /etc/pacman.conf
-sudo pacman -Syu drivebridge
+sudo pacman -Syu drive-bridge
 ```
 
 File status icons need your file manager's plugin support:

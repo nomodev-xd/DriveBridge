@@ -91,7 +91,7 @@ jobs:
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           version=$(sed -n 's/^pkgver=//p' packaging/arch/PKGBUILD)
-          git archive --prefix="DriveBridge-$version/" -o "packaging/arch/drivebridge-$version.tar.gz" HEAD
+          git archive --prefix="DriveBridge-$version/" -o "packaging/arch/drive-bridge-$version.tar.gz" HEAD
           chown -R builder packaging/arch
       - name: Build the package
         run: su builder -c 'cd packaging/arch && makepkg'

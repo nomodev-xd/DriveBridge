@@ -114,7 +114,11 @@ jobs:
           for database in drivebridge.db drivebridge.db.tar.gz drivebridge.files drivebridge.files.tar.gz; do
             gpg --batch --yes --detach-sign "$database"
           done
-      - run: cp packaging/repository/key.asc site/key.asc
+      - name: Add the key and a start page
+        run: |
+          cp packaging/repository/key.asc site/key.asc
+          url="https://github.com/$GITHUB_REPOSITORY"
+          echo "<!DOCTYPE html><meta charset=\"utf-8\"><title>DriveBridge</title><meta http-equiv=\"refresh\" content=\"0; url=$url\"><a href=\"$url\">DriveBridge</a>" > site/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

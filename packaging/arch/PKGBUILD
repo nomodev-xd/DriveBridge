@@ -1,4 +1,4 @@
-pkgname=drivebridge
+pkgname=drive-bridge
 pkgver=0.1.0
 pkgrel=1
 pkgdesc='Google Drive backup and mounting'
@@ -10,6 +10,8 @@ makedepends=('cargo' 'npm' 'cmake' 'extra-cmake-modules' 'kio')
 optdepends=('kio: status icons in Dolphin'
             'nautilus-python: status icons in Files'
             'nemo-python: status icons in Nemo')
+conflicts=('drivebridge')
+replaces=('drivebridge')
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('SKIP')
@@ -25,7 +27,7 @@ build() {
 package() {
   cd "DriveBridge-$pkgver"
   DESTDIR="$pkgdir" cmake --install dolphin
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/drivebridge/LICENSE"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
   install -Dm755 src-tauri/target/release/drivebridge "$pkgdir/usr/bin/drivebridge"
   install -Dm644 packaging/drivebridge.desktop "$pkgdir/usr/share/applications/drivebridge.desktop"
   install -Dm644 assets/drivebridge.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/drivebridge.png"
