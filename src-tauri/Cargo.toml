@@ -3,6 +3,7 @@ name = "drivebridge"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
+repository = "https://github.com/nomodev-xd/DriveBridge"
 description = "Google Drive backup and mounting for Linux and Windows"
 
 [build-dependencies]

@@ -6,7 +6,7 @@ import SettingRow from '../components/SettingRow.vue'
 import Switch from '../components/Switch.vue'
 
 const props = defineProps({ status: Object })
-const emit = defineEmits(['run'])
+const emit = defineEmits(['run', 'about'])
 
 const limits = [0, 1, 2, 5, 10, 25]
 const confirming = ref(false)
@@ -120,7 +120,18 @@ function signOut() {
       </SettingRow>
     </section>
 
-    <p class="hint text-center">DriveBridge {{ status.version }}</p>
+    <section class="group overflow-hidden">
+      <button class="hover:bg-surface-high flex w-full items-center gap-3 p-4 text-left transition-colors" @click="$emit('about')">
+        <span class="bg-secondary-container text-on-secondary-container flex size-9 shrink-0 items-center justify-center rounded-full">
+          <Icon name="info" />
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block font-medium">About DriveBridge</span>
+          <span class="hint block">Version {{ status.version }}, contributors and license</span>
+        </span>
+        <Icon name="chevron_right" class="text-on-surface-variant" />
+      </button>
+    </section>
 
     <Dialog v-if="confirming" title="Sign out?" @close="confirming = false">
       Syncing stops and the access token is removed from this computer. Files on Drive stay.

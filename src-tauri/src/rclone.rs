@@ -8,7 +8,6 @@ use std::{
     sync::Mutex,
     time::SystemTime,
 };
-use ureq::tls::{RootCerts, TlsConfig, TlsProvider};
 
 pub const REMOTE: &str = "drive";
 pub const MINIMUM_VERSION: &str = "1.60";
@@ -435,22 +434,10 @@ struct About {
 }
 
 fn user(token: &str) -> Option<User> {
-    let body = ureq::get("https://www.googleapis.com/drive/v3/about?fields=user")
-        .header("Authorization", &format!("Bearer {token}"))
-        .config()
-        .tls_config(
-            TlsConfig::builder()
-                .provider(TlsProvider::NativeTls)
-                .root_certs(RootCerts::PlatformVerifier)
-                .build(),
-        )
-        .timeout_global(Some(std::time::Duration::from_secs(15)))
-        .build()
-        .call()
-        .ok()?
-        .body_mut()
-        .read_to_string()
-        .ok()?;
+    let body = crate::web::get(
+        "https://www.googleapis.com/drive/v3/about?fields=user",
+        Some(token),
+    )?;
     Some(serde_json::from_str::<About>(&body).ok()?.user)
 }
 

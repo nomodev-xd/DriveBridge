@@ -6,6 +6,7 @@ import { getCurrentWindow } from '@tauri-apps/api/window'
 import Dialog from './components/Dialog.vue'
 import Icon from './components/Icon.vue'
 import { applyTheme } from './theme'
+import About from './views/About.vue'
 import Activity from './views/Activity.vue'
 import Folders from './views/Folders.vue'
 import Home from './views/Home.vue'
@@ -105,7 +106,9 @@ async function refreshAccount() {
   }
 }
 
-const tabIndex = computed(() => tabs.findIndex((item) => item.id === tab.value))
+const position = (id) => (id === 'about' ? tabs.length : tabs.findIndex((item) => item.id === id))
+const tabIndex = computed(() => Math.min(position(tab.value), tabs.length - 1))
+const current = computed(() => tabs[tabIndex.value].id)
 
 const lastSync = computed(() => Math.max(0, ...(status.value?.folders.map((folder) => folder.last_sync ?? 0) ?? [])))
 
@@ -130,8 +133,7 @@ watch(
 )
 watch(lastSync, (value) => value && refreshAccount())
 watch(tab, (next, previous) => {
-  const index = (id) => tabs.findIndex((item) => item.id === id)
-  direction.value = index(next) > index(previous) ? 'forward' : 'back'
+  direction.value = position(next) > position(previous) ? 'forward' : 'back'
   if (content.value) content.value.scrollTop = 0
   document.documentElement.classList.add('visited')
 })
@@ -194,9 +196,9 @@ onUnmounted(() => {
           :key="item.id"
           role="tab"
           data-plain
-          :aria-selected="tab === item.id"
+          :aria-selected="current === item.id"
           class="flex h-9 w-28 items-center justify-center gap-2 rounded-full font-medium transition-colors duration-300"
-          :class="tab === item.id ? 'text-on-secondary-container' : 'text-on-surface-variant hover:text-on-surface'"
+          :class="current === item.id ? 'text-on-secondary-container' : 'text-on-surface-variant hover:text-on-surface'"
           @click="tab = item.id"
         >
           <Icon :name="item.icon" class="size-[18px]" />
@@ -245,7 +247,8 @@ onUnmounted(() => {
             <Home v-if="tab === 'home'" :status="status" :now="now" :account-error="accountError" @run="run" @show="tab = $event" />
             <Folders v-else-if="tab === 'folders'" :folders="status.folders" :host="status.host" :now="now" :run="run" />
             <Activity v-else-if="tab === 'activity'" :recent="status.history.recent" :folders="status.folders" :now="now" />
-            <Settings v-else :status="status" @run="run" />
+            <About v-else-if="tab === 'about'" :status="status" @run="run" @back="tab = 'settings'" />
+            <Settings v-else :status="status" @run="run" @about="tab = 'about'" />
         </div>
       </div>
     </main>

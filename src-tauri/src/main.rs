@@ -12,6 +12,7 @@ mod scan;
 mod skiplist;
 mod sync;
 mod update;
+mod web;
 
 use crate::{
     commands::PauseItem,
@@ -198,6 +199,8 @@ fn main() {
             commands::set_mounted,
             commands::set_updates,
             commands::install_update,
+            commands::contributors,
+            commands::open_link,
             commands::open_mount,
             commands::open_drive,
         ])

@@ -6,6 +6,7 @@ use crate::{
     skiplist,
     sync::{self, Message},
     update,
+    web::{self, Contributor},
 };
 use std::{fs, path::Path, sync::Arc};
 use tauri::{menu::CheckMenuItem, State, Wry};
@@ -343,6 +344,22 @@ pub fn open_mount(core: Shared) -> Result<(), String> {
     core.app
         .opener()
         .open_path(path, None::<&str>)
+        .map_err(|error| error.to_string())
+}
+
+#[tauri::command(async)]
+pub fn contributors() -> Result<Vec<Contributor>, String> {
+    web::contributors().ok_or_else(|| "Cannot reach GitHub".into())
+}
+
+#[tauri::command(async)]
+pub fn open_link(core: Shared, url: String) -> Result<(), String> {
+    if !url.starts_with("https://github.com/") {
+        return Err("Only GitHub links can be opened".into());
+    }
+    core.app
+        .opener()
+        .open_url(url, None::<&str>)
         .map_err(|error| error.to_string())
 }
 

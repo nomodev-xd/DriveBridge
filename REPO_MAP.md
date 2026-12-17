@@ -23,6 +23,7 @@ All state lives in the Rust backend. On every change it sends the full `Status` 
 | `badges.rs` | The status file that file managers read |
 | `accent.rs` | System accent color |
 | `update.rs` | Update check once a day and install, only on Windows and in the AppImage |
+| `web.rs` | HTTPS requests and the contributor list from GitHub |
 
 ## Frontend: `src`
 
@@ -38,6 +39,7 @@ All state lives in the Rust backend. On every change it sends the full `Status` 
 | `views/Folders.vue` | Skip list, folders, Backup and Mirror, add and remove |
 | `views/Activity.vue` | Errors and recent files |
 | `views/Settings.vue` | Account, syncing, app settings |
+| `views/About.vue` | Version, links, contributors, licenses. Opened from Settings |
 | `components/ApiFields.vue` | Client ID and secret fields |
 | `components/SignInProgress.vue` | Waiting for the browser during sign-in |
 | `components/StorageRing.vue` | Avatar inside the storage ring |
@@ -46,7 +48,7 @@ All state lives in the Rust backend. On every change it sends the full `Status` 
 
 ## Commands
 
-`get_status`, `accent_color`, `connect`, `cancel_connect`, `open_sign_in`, `api_client`, `forget_api_client`, `edit_ignore`, `delete_ignored`, `disconnect`, `refresh_account`, `add_folder`, `update_folder`, `remove_folder`, `set_paused`, `sync_now`, `set_upload_limit`, `set_autostart`, `set_custom_titlebar`, `set_animations`, `set_mounted`, `set_updates`, `install_update`, `open_mount`, `open_drive`
+`get_status`, `accent_color`, `connect`, `cancel_connect`, `open_sign_in`, `api_client`, `forget_api_client`, `edit_ignore`, `delete_ignored`, `disconnect`, `refresh_account`, `add_folder`, `update_folder`, `remove_folder`, `set_paused`, `sync_now`, `set_upload_limit`, `set_autostart`, `set_custom_titlebar`, `set_animations`, `set_mounted`, `set_updates`, `install_update`, `contributors`, `open_link`, `open_mount`, `open_drive`
 
 ## Data
 
