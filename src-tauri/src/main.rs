@@ -47,7 +47,7 @@ fn show_window(app: &AppHandle) {
         .min_inner_size(760.0, 520.0)
         .center()
         .decorations(!custom_titlebar)
-        .transparent(custom_titlebar)
+        .transparent(custom_titlebar && !cfg!(windows))
         .build();
     if let Err(error) = window {
         eprintln!("Cannot open the window: {error}");

@@ -31,6 +31,7 @@ const controls = [
 ]
 
 const darkMode = window.matchMedia('(prefers-color-scheme: dark)')
+const windows = navigator.userAgent.includes('Windows')
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 const status = ref(null)
 const tab = ref('home')
@@ -117,7 +118,7 @@ const current = computed(() => tabs[tabIndex.value].id)
 const lastSync = computed(() => Math.max(0, ...(status.value?.folders.map((folder) => folder.last_sync ?? 0) ?? [])))
 
 watch(
-  () => status.value?.custom_titlebar && !maximized.value,
+  () => !windows && status.value?.custom_titlebar && !maximized.value,
   (rounded) => document.documentElement.classList.toggle('rounded-window', !!rounded)
 )
 
