@@ -308,7 +308,7 @@ pub fn set_animations(core: Shared, enabled: bool) {
 pub fn set_updates(core: Shared, enabled: bool) {
     core.update_config(|config| config.updates = enabled);
     if enabled {
-        update::check(&core);
+        update::check_now(Arc::clone(&core));
     } else {
         lock(&core.runtime).update = None;
     }

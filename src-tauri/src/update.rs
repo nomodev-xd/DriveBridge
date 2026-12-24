@@ -29,13 +29,19 @@ pub fn start(core: Arc<Core>) {
     });
 }
 
-pub fn check(core: &Core) {
+pub fn check_now(core: Arc<Core>) {
+    thread::spawn(move || check(&core));
+}
+
+fn check(core: &Core) {
     let Ok(updater) = core.app.updater() else {
         return;
     };
     if let Ok(found) = block_on(updater.check()) {
-        lock(&core.runtime).update = found.map(|update| update.version);
-        core.publish();
+        if lock(&core.config).updates {
+            lock(&core.runtime).update = found.map(|update| update.version);
+            core.publish();
+        }
     }
 }
 
